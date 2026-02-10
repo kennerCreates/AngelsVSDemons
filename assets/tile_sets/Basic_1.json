@@ -1,0 +1,28 @@
+{
+  "assignments": {
+    "0": "Basic_1_Isolated",
+    "104": "Basic_1_InnerCorner",
+    "120": "Basic_1_TJunc1CornR",
+    "126": "Basic_1_Cross2CornerOpp",
+    "18": "Basic_1_OuterCorner",
+    "2": "Basic_1_EndCap",
+    "210": "Basic_1_TJunc1CornR",
+    "214": "Basic_1_TJunc2Corner",
+    "216": "Basic_1_TJunc1CornL",
+    "22": "Basic_1_InnerCorner",
+    "222": "Basic_1_Cross2CornerAdj",
+    "248": "Basic_1_TJunc2Corner",
+    "254": "Basic_1_Cross3Corner",
+    "255": "Basic_1_Full",
+    "64": "Basic_1_EndCap",
+    "66": "Basic_1_Straight",
+    "72": "Basic_1_OuterCorner",
+    "82": "Basic_1_TJuncBare",
+    "86": "Basic_1_TJunc1CornL",
+    "88": "Basic_1_TJuncBare",
+    "90": "Basic_1_CrossBare",
+    "94": "Basic_1_Cross1Corner"
+  },
+  "name": "Basic_1",
+  "source_folder": "Basic_1"
+}

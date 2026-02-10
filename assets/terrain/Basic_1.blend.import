@@ -1,0 +1,198 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://mdr7fyh47ewt"
+path="res://.godot/imported/Basic_1.blend-c34ef16faa7b93ee48fffd05fead3151.scn"
+
+[deps]
+
+source_file="res://assets/terrain/Basic_1.blend"
+dest_files=["res://.godot/imported/Basic_1.blend-c34ef16faa7b93ee48fffd05fead3151.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"meshes": {
+"Basic_1_Cross1Corner": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/Basic_1/Basic_1_Cross1Corner.res",
+"save_to_file/path": "uid://cgdh55bbaid1r"
+},
+"Basic_1_Cross2CornerAdj": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/Basic_1/Basic_1_Cross2CornerAdj.res",
+"save_to_file/path": "uid://beqf5b0yscopd"
+},
+"Basic_1_Cross2CornerOpp": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/Basic_1/Basic_1_Cross2CornerOpp.res",
+"save_to_file/path": "uid://xdx8tqgor025"
+},
+"Basic_1_Cross3Corner": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/Basic_1/Basic_1_Cross3Corner.res",
+"save_to_file/path": "uid://cqrvlehp55qws"
+},
+"Basic_1_CrossBare": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/Basic_1/Basic_1_CrossBare.res",
+"save_to_file/path": "uid://crl0xgjx4kyjv"
+},
+"Basic_1_EndCap": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/Basic_1/Basic_1_EndCap.res",
+"save_to_file/path": "uid://b5kum4hkr4834"
+},
+"Basic_1_Full": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/Basic_1/Basic_1_Full.res",
+"save_to_file/path": "uid://b205rxad1ixtt"
+},
+"Basic_1_InnerCorner": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/Basic_1/Basic_1_InnerCorner.res",
+"save_to_file/path": "uid://tnwmage3b4ua"
+},
+"Basic_1_Isolated": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/Basic_1/Basic_1_Isolated.res",
+"save_to_file/path": "uid://crfwkksy6qtd7"
+},
+"Basic_1_OuterCorner": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/Basic_1/Basic_1_OuterCorner.res",
+"save_to_file/path": "uid://bbgds4fc0u43y"
+},
+"Basic_1_Straight": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/Basic_1/Basic_1_Straight.res",
+"save_to_file/path": "uid://bpy5rawon26nh"
+},
+"Basic_1_TJunc1CornL": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/Basic_1/Basic_1_TJunc1CornL.res",
+"save_to_file/path": "uid://ccoytlgahc4ir"
+},
+"Basic_1_TJunc1CornR": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/Basic_1/Basic_1_TJunc1CornR.res",
+"save_to_file/path": "uid://qa2m6bvm30et"
+},
+"Basic_1_TJunc2Corner": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/Basic_1/Basic_1_TJunc2Corner.res",
+"save_to_file/path": "uid://cg6slmtatyjcy"
+},
+"Basic_1_TJuncBare": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/Basic_1/Basic_1_TJuncBare.res",
+"save_to_file/path": "uid://c6f2hkhfmxv1y"
+}
+}
+}
+blender/nodes/visible=0
+blender/nodes/active_collection_only=false
+blender/nodes/punctual_lights=true
+blender/nodes/cameras=true
+blender/nodes/custom_properties=true
+blender/nodes/modifiers=1
+blender/meshes/colors=false
+blender/meshes/uvs=true
+blender/meshes/normals=true
+blender/meshes/export_geometry_nodes_instances=false
+blender/meshes/gpu_instances=false
+blender/meshes/tangents=true
+blender/meshes/skins=2
+blender/meshes/export_bones_deforming_mesh_only=false
+blender/materials/unpack_enabled=true
+blender/materials/export_materials=1
+blender/animation/limit_playback=true
+blender/animation/always_sample=true
+blender/animation/group_tracks=true
+gltf/naming_version=2

@@ -12,7 +12,7 @@ const MAP_SIZE: int = 64
 var _grid_map: GridMap
 var _camera: Camera3D
 var _tile_set_manager: TileSetManager
-var _ground_plane: Plane = Plane(Vector3.UP, 0.0)
+var _ground_plane: Plane = Plane(Vector3.UP, 0.01)
 
 
 func init(grid_map: GridMap, camera: Camera3D, tile_set_manager: TileSetManager) -> void:

@@ -92,14 +92,12 @@ func register_tile_set(tile_set: TileSetResource) -> void:
 	tile_set_imported.emit(tile_set.tile_set_name)
 
 
-func import_tile_set(glb_path: String) -> TileSetResource:
-	var meshes: Array[Dictionary] = TileSetImporter.load_glb(glb_path)
+func import_tile_set(folder_path: String) -> TileSetResource:
+	var meshes: Array[Dictionary] = TileSetImporter.load_res_folder(folder_path)
 	if meshes.is_empty():
 		return null
 
-	TileSetImporter.copy_glb_to_assets(glb_path)
-
-	var default_name: String = glb_path.get_file().get_basename()
+	var default_name: String = folder_path.get_file()
 
 	# Re-import: if a tile set with this name already exists, reuse it with new meshes.
 	var ts: TileSetResource
@@ -108,7 +106,7 @@ func import_tile_set(glb_path: String) -> TileSetResource:
 		ts.meshes.clear()
 	else:
 		ts = TileSetResource.new()
-		ts.source_glb = glb_path.get_file()
+		ts.source_folder = default_name
 
 	for entry: Dictionary in meshes:
 		ts.meshes[entry["name"] as String] = entry["mesh"] as Mesh
@@ -146,12 +144,13 @@ func load_tile_set_definitions() -> void:
 			var ts: TileSetResource = TileSetResource.new()
 			var err: Error = ts.load_from_file(dir_path.path_join(file_name))
 			if err == OK and not tile_sets.has(ts.tile_set_name):
-				# Load the .glb meshes if the source file exists.
-				var glb_path: String = dir_path.path_join(ts.source_glb)
-				if FileAccess.file_exists(glb_path):
-					var meshes: Array[Dictionary] = TileSetImporter.load_glb(glb_path)
-					for entry: Dictionary in meshes:
-						ts.meshes[entry["name"] as String] = entry["mesh"] as Mesh
+				# Load the .res meshes if the source folder exists.
+				if not ts.source_folder.is_empty():
+					var folder_path: String = dir_path.path_join(ts.source_folder)
+					if DirAccess.dir_exists_absolute(folder_path):
+						var meshes: Array[Dictionary] = TileSetImporter.load_res_folder(folder_path)
+						for entry: Dictionary in meshes:
+							ts.meshes[entry["name"] as String] = entry["mesh"] as Mesh
 				register_tile_set(ts)
 		file_name = dir.get_next()
 	dir.list_dir_end()
@@ -162,10 +161,10 @@ func load_tile_set_definitions() -> void:
 func _register_basic_cube() -> void:
 	var ts: TileSetResource = TileSetResource.new()
 	ts.tile_set_name = BASIC_CUBE_NAME
-	ts.source_glb = ""
+	ts.source_folder = ""
 
 	var cube: BoxMesh = BoxMesh.new()
-	cube.size = Vector3(1.0, 1.0, 1.0)
+	cube.size = Vector3(16.0, 16.0, 16.0)
 	ts.meshes["cube"] = cube
 
 	# Assign the single cube mesh to all 15 canonical bitmasks.

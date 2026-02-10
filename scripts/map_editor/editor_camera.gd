@@ -4,10 +4,10 @@ extends Node3D
 ## Handles WASD/arrow panning on XZ and mouse-wheel zoom.
 ## See research.md R-005 for rationale.
 
-@export var pan_speed: float = 20.0
+@export var pan_speed: float = 320.0
 @export var zoom_speed: float = 2.0
-@export var zoom_min: float = 5.0
-@export var zoom_max: float = 40.0
+@export var zoom_min: float = 80.0
+@export var zoom_max: float = 640.0
 @export var camera_pitch_deg: float = -35.0
 
 var _camera: Camera3D

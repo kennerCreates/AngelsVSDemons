@@ -7,7 +7,7 @@ signal variant_assigned(bitmask: int, mesh_name: String)
 signal variant_unassigned(bitmask: int)
 
 var tile_set_name: String = ""
-var source_glb: String = ""
+var source_folder: String = ""
 var assignments: Dictionary = {}  # int → String (canonical bitmask → mesh name)
 var meshes: Dictionary = {}  # String → Mesh
 var item_id_offset: int = 0
@@ -17,7 +17,7 @@ var lookup_table: Dictionary = {}  # int → Array [item_id, orientation] (compu
 func save_to_file(dir_path: String) -> Error:
 	var data: Dictionary = {
 		"name": tile_set_name,
-		"source_glb": source_glb,
+		"source_folder": source_folder,
 		"assignments": {},
 	}
 	for bitmask: int in assignments:
@@ -67,8 +67,8 @@ func load_from_file(file_path: String) -> Error:
 		push_error("TileSetResource: Missing or empty 'name' field: %s" % file_path)
 		return ERR_INVALID_DATA
 
-	if not dict.has("source_glb") or not dict["source_glb"] is String:
-		push_error("TileSetResource: Missing 'source_glb' field: %s" % file_path)
+	if not dict.has("source_folder") or not dict["source_folder"] is String:
+		push_error("TileSetResource: Missing 'source_folder' field: %s" % file_path)
 		return ERR_INVALID_DATA
 
 	if not dict.has("assignments") or not dict["assignments"] is Dictionary:
@@ -76,7 +76,7 @@ func load_from_file(file_path: String) -> Error:
 		return ERR_INVALID_DATA
 
 	tile_set_name = dict["name"] as String
-	source_glb = dict["source_glb"] as String
+	source_folder = dict["source_folder"] as String
 
 	assignments.clear()
 	var raw_assignments: Dictionary = dict["assignments"] as Dictionary

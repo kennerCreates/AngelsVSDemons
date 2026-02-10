@@ -34,22 +34,22 @@ const NEIGHBOR_OFFSETS: Array[Vector3i] = [
 	Vector3i(-1, 0, -1),  # NW
 ]
 
-# The 15 canonical bitmask values — one per unique mesh shape (research.md R-003).
+# The 15 canonical bitmask values — South-heavy baseline (research.md R-003).
 const CANONICAL_BITMASKS: Array[int] = [
 	0,    # Shape 1:  Isolated
-	2,    # Shape 2:  End cap (N)
+	64,   # Shape 2:  End cap (S)
 	66,   # Shape 3:  Straight (N+S)
-	18,   # Shape 4:  Outer corner (N+E)
-	22,   # Shape 5:  Inner corner (N+NE+E)
-	82,   # Shape 6:  T-junction bare (N+E+S)
-	86,   # Shape 7:  T-junction 1 corner left (N+NE+E+S)
-	210,  # Shape 8:  T-junction 1 corner right (N+E+SE+S)
-	214,  # Shape 9:  T-junction 2 corners (N+NE+E+SE+S)
+	72,   # Shape 4:  Outer corner (S+W)
+	104,  # Shape 5:  Inner corner (S+SW+W)
+	88,   # Shape 6:  T-junction bare (E+W+S)
+	216,  # Shape 7:  T-junction 1 corner (E+W+S+SE)
+	120,  # Shape 8:  T-junction 1 corner (E+W+S+SW)
+	248,  # Shape 9:  T-junction 2 corners (E+W+S+SE+SW)
 	90,   # Shape 10: Cross bare (N+E+S+W)
-	94,   # Shape 11: Cross 1 corner (N+NE+E+S+W)
-	222,  # Shape 12: Cross 2 adjacent corners (N+NE+E+SE+S+W)
-	126,  # Shape 13: Cross 2 opposite corners (N+NE+E+S+SW+W)
-	254,  # Shape 14: Cross 3 corners (N+NE+E+SE+S+SW+W)
+	94,   # Shape 11: Cross 1 corner (N+E+S+W+NE)
+	222,  # Shape 12: Cross 2 adjacent corners (N+E+S+W+NE+SE)
+	126,  # Shape 13: Cross 2 opposite corners (N+E+S+W+NE+SW)
+	254,  # Shape 14: Cross 3 corners (N+E+S+W+NE+SE+SW)
 	255,  # Shape 15: Full (all 8)
 ]
 
@@ -57,8 +57,8 @@ const CANONICAL_BITMASKS: Array[int] = [
 const _ROTATIONS_PER_SHAPE: Array[int] = [1, 4, 2, 4, 4, 4, 4, 4, 4, 1, 4, 4, 2, 4, 1]
 
 # Maps CW pattern rotation count → GridMap orientation index.
-# 0 CW → Y_ROT_0, 1 CW → Y_ROT_270, 2 CW → Y_ROT_180, 3 CW → Y_ROT_90.
-const _ORIENTATION_FOR_CW_STEPS: Array[int] = [0, 3, 2, 1]
+# For South-pointing meshes: 0 CW (S) → 0, 1 CW (W) → 16, 2 CW (N) → 10, 3 CW (E) → 22.
+const _ORIENTATION_FOR_CW_STEPS: Array[int] = [0, 16, 10, 22]
 
 
 static func compute_bitmask(cell: Vector3i, cell_sets: Dictionary, tile_set_name: String) -> int:

@@ -21,7 +21,7 @@ static func build_library(tile_sets: Array[TileSetResource]) -> MeshLibrary:
 
 static func create_error_placeholder() -> Mesh:
 	var box: BoxMesh = BoxMesh.new()
-	box.size = Vector3(0.8, 0.8, 0.8)
+	box.size = Vector3(12.8, 12.8, 12.8)
 	var mat: StandardMaterial3D = StandardMaterial3D.new()
 	mat.albedo_color = Color.MAGENTA
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED

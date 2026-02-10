@@ -16,12 +16,13 @@ ambient_light_energy = 0.5
 script = ExtResource("1_root")
 
 [node name="GridMap" type="GridMap" parent="." unique_id=553443557]
-cell_size = Vector3(1, 1, 1)
+cell_size = Vector3(16, 16, 16)
 cell_center_x = false
+cell_center_y = false
 cell_center_z = false
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=656260126]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 512, 0, 512)
 script = ExtResource("2_camera")
 camera_pitch_deg = -75.0
 

@@ -80,14 +80,14 @@ func _ready() -> void:
 	_load_dialog.file_selected.connect(_on_load_file_selected)
 	add_child(_load_dialog)
 
-	# Import tile set dialog (.glb files).
+	# Import tile set dialog (folder of .res files).
 	_import_dialog = FileDialog.new()
-	_import_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+	_import_dialog.file_mode = FileDialog.FILE_MODE_OPEN_DIR
 	_import_dialog.access = FileDialog.ACCESS_FILESYSTEM
-	_import_dialog.add_filter("*.glb", "glTF Binary Files")
-	_import_dialog.title = "Import Tile Set (.glb)"
+	_import_dialog.title = "Import Tile Set (folder of .res files)"
+	_import_dialog.current_dir = ProjectSettings.globalize_path("res://assets/tile_sets/")
 	_import_dialog.size = Vector2i(800, 500)
-	_import_dialog.file_selected.connect(_on_import_file_selected)
+	_import_dialog.dir_selected.connect(_on_import_folder_selected)
 	add_child(_import_dialog)
 
 	# Tile assignment dialog.
@@ -162,13 +162,13 @@ func _on_import_pressed() -> void:
 	_import_dialog.popup_centered()
 
 
-func _on_import_file_selected(path: String) -> void:
+func _on_import_folder_selected(path: String) -> void:
 	_pending_tile_set = _tile_set_manager.import_tile_set(path)
 	if _pending_tile_set == null:
 		push_error("MapEditor: Failed to import tile set from '%s'" % path)
 		return
 
-	var default_name: String = path.get_file().get_basename()
+	var default_name: String = path.get_file()
 	var meshes: Array[Dictionary] = []
 	for mesh_name: String in _pending_tile_set.meshes:
 		meshes.append({"name": mesh_name, "mesh": _pending_tile_set.meshes[mesh_name]})

@@ -1,32 +1,37 @@
 class_name TileSetImporter
 extends RefCounted
-## Handles the .glb import pipeline: loading, mesh extraction, and validation.
-## See research.md R-001 and contracts/editor-api.md TileSetImporter.
+## Handles the .res ArrayMesh import pipeline: folder scanning, loading, and validation.
+## See research.md R-002 and contracts/editor-api.md TileSetImporter.
 
 const ASSETS_DIR: String = "res://assets/tile_sets/"
 
 
-static func load_glb(path: String) -> Array[Dictionary]:
+static func load_res_folder(folder_path: String) -> Array[Dictionary]:
 	var meshes: Array[Dictionary] = []
 
-	var gltf_doc: GLTFDocument = GLTFDocument.new()
-	var gltf_state: GLTFState = GLTFState.new()
-
-	var err: Error = gltf_doc.append_from_file(path, gltf_state)
-	if err != OK:
-		push_error("TileSetImporter: Failed to load .glb file: %s (error %d)" % [path, err])
+	var dir: DirAccess = DirAccess.open(folder_path)
+	if dir == null:
+		push_error("TileSetImporter: Cannot open folder: %s" % folder_path)
 		return meshes
 
-	var root: Node = gltf_doc.generate_scene(gltf_state)
-	if root == null:
-		push_error("TileSetImporter: Failed to generate scene from .glb: %s" % path)
-		return meshes
-
-	_collect_meshes(root, meshes)
-	root.queue_free()
+	dir.list_dir_begin()
+	var file_name: String = dir.get_next()
+	while file_name != "":
+		if not dir.current_is_dir() and file_name.ends_with(".res"):
+			var file_path: String = folder_path.path_join(file_name)
+			var resource: Resource = ResourceLoader.load(file_path)
+			if resource == null:
+				push_error("TileSetImporter: Failed to load resource: %s — skipped" % file_path)
+			elif resource is ArrayMesh:
+				var mesh_name: String = file_name.get_basename()
+				meshes.append({"name": mesh_name, "mesh": resource as ArrayMesh})
+			else:
+				push_error("TileSetImporter: Resource is not ArrayMesh (%s): %s — skipped" % [resource.get_class(), file_path])
+		file_name = dir.get_next()
+	dir.list_dir_end()
 
 	if meshes.is_empty():
-		push_error("TileSetImporter: No MeshInstance3D nodes found in .glb: %s" % path)
+		push_error("TileSetImporter: No .res ArrayMesh files found in: %s" % folder_path)
 
 	return meshes
 
@@ -53,37 +58,3 @@ static func get_size_warnings(meshes: Array[Dictionary], cell_size: Vector3) -> 
 				]
 			)
 	return warnings
-
-
-static func copy_glb_to_assets(source_path: String) -> String:
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(ASSETS_DIR))
-
-	var file_name: String = source_path.get_file()
-	var dest_path: String = ASSETS_DIR.path_join(file_name)
-	var global_dest: String = ProjectSettings.globalize_path(dest_path)
-	var global_source: String = source_path
-
-	# If source is already a res:// path, globalize it.
-	if source_path.begins_with("res://"):
-		global_source = ProjectSettings.globalize_path(source_path)
-
-	var err: Error = DirAccess.copy_absolute(global_source, global_dest)
-	if err != OK:
-		push_error("TileSetImporter: Failed to copy .glb to assets: %s → %s (error %d)" % [source_path, global_dest, err])
-		return ""
-
-	return dest_path
-
-
-# -- Private helpers ----------------------------------------------------------
-
-static func _collect_meshes(node: Node, meshes: Array[Dictionary]) -> void:
-	if node is MeshInstance3D:
-		var mi: MeshInstance3D = node as MeshInstance3D
-		if mi.mesh != null:
-			meshes.append({"name": mi.name, "mesh": mi.mesh})
-		else:
-			push_error("TileSetImporter: MeshInstance3D '%s' has null mesh — skipped" % mi.name)
-
-	for child: Node in node.get_children():
-		_collect_meshes(child, meshes)
