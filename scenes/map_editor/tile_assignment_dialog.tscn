@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/map_editor/tile_assignment_dialog.gd" id="1_dialog"]
+
+[node name="TileAssignmentDialog" type="AcceptDialog"]
+title = "Assign Tile Meshes to Configuration Slots"
+size = Vector2i(900, 600)
+script = ExtResource("1_dialog")

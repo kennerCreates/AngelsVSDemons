@@ -1,19 +1,42 @@
 class_name MeshLibraryBuilder
 extends RefCounted
-## Builds a MeshLibrary at runtime with a single BoxMesh land tile.
-## See research.md R-004 for rationale.
+## Builds a MeshLibrary at runtime from tile set resources.
+## Extended for auto-tiling: error placeholder at ID 0, multi-tile-set support.
+## See research.md R-004, R-005 and contracts/editor-api.md MeshLibraryBuilder.
 
-const LAND_ITEM_ID: int = 0
 
-
-static func build_library() -> MeshLibrary:
+static func build_library(tile_sets: Array[TileSetResource]) -> MeshLibrary:
 	var library: MeshLibrary = MeshLibrary.new()
 
-	var box: BoxMesh = BoxMesh.new()
-	box.size = Vector3(1.0, 1.0, 1.0)
+	# Item ID 0: error placeholder (magenta box) per research.md R-005.
+	library.create_item(AutoTiler.ERROR_ITEM_ID)
+	library.set_item_mesh(AutoTiler.ERROR_ITEM_ID, create_error_placeholder())
+	library.set_item_name(AutoTiler.ERROR_ITEM_ID, "error_placeholder")
 
-	library.create_item(LAND_ITEM_ID)
-	library.set_item_mesh(LAND_ITEM_ID, box)
-	library.set_item_name(LAND_ITEM_ID, "land")
+	for tile_set: TileSetResource in tile_sets:
+		add_tile_set_meshes(library, tile_set)
 
 	return library
+
+
+static func create_error_placeholder() -> Mesh:
+	var box: BoxMesh = BoxMesh.new()
+	box.size = Vector3(0.8, 0.8, 0.8)
+	var mat: StandardMaterial3D = StandardMaterial3D.new()
+	mat.albedo_color = Color.MAGENTA
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	box.material = mat
+	return box
+
+
+static func add_tile_set_meshes(library: MeshLibrary, tile_set: TileSetResource) -> void:
+	for i: int in range(AutoTiler.CANONICAL_BITMASKS.size()):
+		var canonical: int = AutoTiler.CANONICAL_BITMASKS[i]
+		var item_id: int = tile_set.item_id_offset + i
+
+		if tile_set.assignments.has(canonical):
+			var mesh_name: String = tile_set.assignments[canonical]
+			if tile_set.meshes.has(mesh_name):
+				library.create_item(item_id)
+				library.set_item_mesh(item_id, tile_set.meshes[mesh_name])
+				library.set_item_name(item_id, "%s/%s" % [tile_set.tile_set_name, mesh_name])

@@ -36,8 +36,155 @@ animation/import_rest_as_RESET=false
 import_script/path=""
 materials/extract=0
 materials/extract_format=0
-materials/extract_path=""
-_subresources={}
+materials/extract_path="res://assets/tile_sets/TileSet_0_Basic"
+_subresources={
+"meshes": {
+"terrainset_1_Plane": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/TileSet_0_Basic/terrainset_1_Plane.res",
+"save_to_file/path": "uid://cjp5g2hadh7xx"
+},
+"terrainset_1_Plane_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/TileSet_0_Basic/terrainset_1_Plane_001.res",
+"save_to_file/path": "uid://pnhlofyycprs"
+},
+"terrainset_1_Plane_002": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/TileSet_0_Basic/terrainset_1_Plane_002.res",
+"save_to_file/path": "uid://cdfn2h60202hn"
+},
+"terrainset_1_Plane_003": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/TileSet_0_Basic/terrainset_1_Plane_003.res",
+"save_to_file/path": "uid://dqadf6mh6e84n"
+},
+"terrainset_1_Plane_004": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/TileSet_0_Basic/terrainset_1_Plane_004.res",
+"save_to_file/path": "uid://do6wjydegcxcl"
+},
+"terrainset_1_Plane_005": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/TileSet_0_Basic/terrainset_1_Plane_005.res",
+"save_to_file/path": "uid://geuxdbtfg6w"
+},
+"terrainset_1_Plane_006": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/TileSet_0_Basic/terrainset_1_Plane_006.res",
+"save_to_file/path": "uid://i2mwyupkyaue"
+},
+"terrainset_1_Plane_007": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/TileSet_0_Basic/terrainset_1_Plane_007.res",
+"save_to_file/path": "uid://c563gsws7oxkn"
+},
+"terrainset_1_Plane_010": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/TileSet_0_Basic/terrainset_1_Plane_010.res",
+"save_to_file/path": "uid://y2uaf3f7c3fr"
+},
+"terrainset_1_Plane_011": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/TileSet_0_Basic/terrainset_1_Plane_011.res",
+"save_to_file/path": "uid://lugtob0wjfs6"
+},
+"terrainset_1_Plane_012": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/TileSet_0_Basic/terrainset_1_Plane_012.res",
+"save_to_file/path": "uid://bdr348a5o8xbm"
+},
+"terrainset_1_Plane_013": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/TileSet_0_Basic/terrainset_1_Plane_013.res",
+"save_to_file/path": "uid://bj2p453i1fhcg"
+},
+"terrainset_1_Plane_014": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/TileSet_0_Basic/terrainset_1_Plane_014.res",
+"save_to_file/path": "uid://borpxiay5s6m"
+},
+"terrainset_1_Plane_015": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/TileSet_0_Basic/terrainset_1_Plane_015.res",
+"save_to_file/path": "uid://blf6hs2aetak5"
+},
+"terrainset_1_Plane_016": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/TileSet_0_Basic/terrainset_1_Plane_016.res",
+"save_to_file/path": "uid://biej8r2udmkj4"
+},
+"terrainset_1_Plane_017": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/tile_sets/TileSet_0_Basic/terrainset_1_Plane_017.res",
+"save_to_file/path": "uid://ce5808l1jskty"
+}
+}
+}
 blender/nodes/visible=0
 blender/nodes/active_collection_only=false
 blender/nodes/punctual_lights=true

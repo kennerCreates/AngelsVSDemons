@@ -39,7 +39,7 @@ A map designer creates a set of tile variant meshes in Blender (e.g., cliff edge
 1. **Given** the designer has exported meshes from Blender, **When** they import them into the editor, **Then** all meshes are listed and the visual assignment interface opens showing each configuration slot.
 2. **Given** the assignment interface is open, **When** the designer drag-and-drops a mesh onto a configuration slot, **Then** the slot displays a preview of the assigned mesh and marks the configuration as filled.
 3. **Given** all required configuration slots have been assigned, **When** the designer confirms the tile set, **Then** it appears in the tile palette ready for painting.
-3. **Given** a tile variant mesh does not conform to the expected grid cell dimensions, **When** it is imported, **Then** the editor displays a warning identifying the non-conforming piece.
+4. **Given** a tile variant mesh does not conform to the expected grid cell dimensions, **When** it is imported, **Then** the editor displays a warning identifying the non-conforming piece.
 
 ---
 
@@ -67,7 +67,7 @@ A map designer wants to use different tile sets on the same map — for example,
 - What happens when the designer erases a tile that causes a chain of neighbor updates? All affected tiles should update within the same visual frame with no flickering or intermediate states visible.
 - What happens when the designer saves and loads a map that uses auto-tiles? The map file must preserve which tile set each cell uses, and on load, all auto-tile variants must be recalculated correctly.
 - What happens when the tile set only contains a subset of the 47 possible configurations? Every missing configuration displays the error placeholder — no silent substitution of similar variants.
-- What happens when an existing map from the plain-tile editor (001) is loaded? The map auto-migrates: all plain cube tiles are assigned to the built-in "basic cube" tile set. The map looks identical to before.
+- What happens when an existing map from the plain-tile editor (001) is loaded? The map auto-migrates: all plain cube tiles are assigned to the built-in "basic_cube" tile set. The map looks identical to before.
 
 ## Requirements *(mandatory)*
 
@@ -88,8 +88,8 @@ A map designer wants to use different tile sets on the same map — for example,
 - **FR-013**: On map load, the editor MUST recalculate all auto-tile variants to ensure visual correctness.
 - **FR-014**: The editor MUST validate that imported tile variant meshes fit within the grid cell dimensions and warn the designer about any that do not.
 - **FR-015**: The editor MUST support the existing paint (left-click/drag) and erase (right-click/drag) controls from the map editor for auto-tile placement and removal.
-- **FR-016**: The editor MUST include a built-in "basic cube" tile set that uses a single cube mesh for all 47 configurations, preserving the appearance of maps created with the original plain-tile editor.
-- **FR-017**: Existing maps created with the plain-tile editor (001-map-editor) MUST auto-migrate on load to use the built-in "basic cube" tile set with no manual intervention required.
+- **FR-016**: The editor MUST include a built-in "basic_cube" tile set that uses a single cube mesh for all 47 configurations, preserving the appearance of maps created with the original plain-tile editor.
+- **FR-017**: Existing maps created with the plain-tile editor (001-map-editor) MUST auto-migrate on load to use the built-in "basic_cube" tile set with no manual intervention required.
 - **FR-018**: The editor MUST support re-importing a tile set that is already in use on the map. Re-importing MUST replace the existing variant meshes in-place and recalculate all tiles on the map that use that tile set.
 
 ### Key Entities
@@ -118,12 +118,12 @@ A map designer wants to use different tile sets on the same map — for example,
 ### Session 2026-02-09
 
 - Q: How should the editor know which mesh corresponds to which of the 47 neighbor configurations? → A: Visual assignment UI — designer imports raw meshes, then assigns each to a configuration slot in-editor via drag-and-drop.
-- Q: Can plain tiles (from 001-map-editor) and auto-tiles coexist on the same map? → A: The original cube becomes a built-in tile set. Auto-tiling replaces the plain cube system, and existing maps auto-migrate to use a "basic cube" tile set that uses a single cube mesh for all 47 configurations.
+- Q: Can plain tiles (from 001-map-editor) and auto-tiles coexist on the same map? → A: The original cube becomes a built-in tile set. Auto-tiling replaces the plain cube system, and existing maps auto-migrate to use a "basic_cube" tile set that uses a single cube mesh for all 47 configurations.
 - Q: Can the designer re-import a tile set to update changed variants on an existing map? → A: Yes, re-importing replaces variants in-place and recalculates all affected tiles on the map.
 
 ## Assumptions
 
-- This feature builds on and replaces the plain-tile system from feature 001-map-editor. The paint/erase interaction model, camera controls, and save/load architecture are already in place. The original cube is packaged as a built-in "basic cube" tile set, so all tiles go through the auto-tile system. Existing maps auto-migrate on load.
+- This feature builds on and replaces the plain-tile system from feature 001-map-editor. The paint/erase interaction model, camera controls, and save/load architecture are already in place. The original cube is packaged as a built-in "basic_cube" tile set, so all tiles go through the auto-tile system. Existing maps auto-migrate on load.
 - The auto-tiling model uses the blob algorithm: 4 cardinal neighbors are always checked, and each diagonal neighbor is only considered when both of its adjacent cardinal neighbors are present. This produces up to 47 unique configurations per tile set.
 - Rotational symmetry reduces the number of unique meshes the designer needs to create in Blender to 15 per complete tile set. The editor handles rotation automatically. Two of these 15 are mirror-pair shapes (T-junction with corner on left vs right side) that cannot be achieved by Y-rotation alone.
 - Tile variant meshes are exported from Blender in a standard 3D format (e.g., .glb/.gltf). The editor does not rely on naming conventions — the designer visually assigns each mesh to a configuration slot via drag-and-drop in the editor's assignment UI.

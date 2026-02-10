@@ -1,22 +1,24 @@
 class_name TilePainter
 extends RefCounted
 ## Handles mouse-to-grid raycasting, paint, and erase operations.
+## Delegates tile placement to TileSetManager for auto-tile variant selection.
 ## See research.md R-001 (plane intersection) and R-002 (drag pattern).
 
 signal tile_painted(cell: Vector3i)
 signal tile_erased(cell: Vector3i)
 
-const LAND_ITEM_ID: int = 0
 const MAP_SIZE: int = 64
 
 var _grid_map: GridMap
 var _camera: Camera3D
+var _tile_set_manager: TileSetManager
 var _ground_plane: Plane = Plane(Vector3.UP, 0.0)
 
 
-func init(grid_map: GridMap, camera: Camera3D) -> void:
+func init(grid_map: GridMap, camera: Camera3D, tile_set_manager: TileSetManager) -> void:
 	_grid_map = grid_map
 	_camera = camera
+	_tile_set_manager = tile_set_manager
 
 
 func screen_to_grid_cell(screen_pos: Vector2) -> Vector3i:
@@ -35,18 +37,14 @@ func screen_to_grid_cell(screen_pos: Vector2) -> Vector3i:
 func paint_at(cell: Vector3i) -> void:
 	if not is_within_bounds(cell):
 		return
-	if _grid_map.get_cell_item(cell) != GridMap.INVALID_CELL_ITEM:
-		return
-	_grid_map.set_cell_item(cell, LAND_ITEM_ID)
+	_tile_set_manager.paint_cell(cell)
 	tile_painted.emit(cell)
 
 
 func erase_at(cell: Vector3i) -> void:
 	if not is_within_bounds(cell):
 		return
-	if _grid_map.get_cell_item(cell) == GridMap.INVALID_CELL_ITEM:
-		return
-	_grid_map.set_cell_item(cell, GridMap.INVALID_CELL_ITEM)
+	_tile_set_manager.erase_cell(cell)
 	tile_erased.emit(cell)
 
 

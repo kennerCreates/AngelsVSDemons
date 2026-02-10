@@ -75,7 +75,7 @@ Manages loaded tile sets, the active selection, and the external cell-to-tile-se
 | `init` | `(grid_map: GridMap) -> void` | Initializes with GridMap reference, registers built-in "basic_cube" set |
 | `import_tile_set` | `(glb_path: String) -> TileSetResource` | Loads a .glb, extracts meshes, returns a new TileSetResource for assignment |
 | `register_tile_set` | `(tile_set: TileSetResource) -> void` | Adds a completed tile set to the manager and rebuilds the MeshLibrary |
-| `remove_tile_set` | `(name: String) -> void` | Removes a tile set (fails if cells still use it) |
+| `remove_tile_set` | `(name: String) -> void` | Removes a tile set (fails if cells still use it). **Deferred** — not required by any current user story; implement when tile set management UI is added. |
 | `set_active` | `(name: String) -> void` | Changes the active tile set for painting |
 | `get_active` | `() -> TileSetResource` | Returns the active tile set resource |
 | `paint_cell` | `(cell: Vector3i) -> void` | Assigns active tile set to cell, recalculates bitmasks for cell + neighbors |
@@ -140,7 +140,7 @@ UI dialog for visually assigning imported meshes to configuration slots.
 
 | Method | Signature | Description |
 |--------|-----------|-------------|
-| `open` | `(meshes: Array[Dictionary], tile_set: TileSetResource) -> void` | Opens the dialog showing imported meshes and 47 config slots |
+| `open` | `(meshes: Array[Dictionary], tile_set: TileSetResource, default_name: String) -> void` | Opens the dialog showing imported meshes, 47 config slots, and an editable tile set name field (pre-filled with default_name) |
 | `close` | `() -> void` | Closes the dialog |
 
 | Signal | Signature | Emitted when |

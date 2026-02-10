@@ -17,7 +17,7 @@ Add a blob auto-tiling system to the existing map editor so that painted tiles a
 **Project Type**: Single Godot project
 **Performance Goals**: 60 FPS with maps up to 256×256 cells; all auto-tile variant updates within a single frame
 **Constraints**: GridMap cell placement must happen on main thread (godotengine/godot#63106); neighbor updates are O(8) per placement — bounded constant
-**Scale/Scope**: Extends existing editor scene; adds ~6 new scripts, 1 new UI scene; ~13 unique meshes per tile set × multiple tile sets
+**Scale/Scope**: Extends existing editor scene; adds ~6 new scripts, 1 new UI scene; 15 unique meshes per tile set × multiple tile sets
 
 ## Constitution Check
 
