@@ -61,6 +61,7 @@ To ensure correct alignment, tiles must be modeled in Blender using the followin
 - **Forward (+Y in Blender)**: Should represent the "primary" connection direction for asymmetrical tiles (e.g., where the "stem" of a T-junction or the "opening" of an end-cap points). In this project, **Forward is South**.
 - **Up (+Z in Blender)**: Becomes +Y in Godot.
 - **Origin (0,0,0)**: Must be at the **bottom-center** of the 16m x 16m x 16m cell for correct ground-plane alignment.
+- **Note**: The basic placeholder cube MUST be offset by +8m on the Y-axis to match this standard.
 
 **Canonical Shape Rotations (Top-Down)**:
 ```text
@@ -74,7 +75,7 @@ South (+Z in Godot)
 ```
 
 1. **End Cap (Canonical 0°)**: Opening should face **South** (towards the camera).
-2. **Corner (Canonical 0°)**: Internal corner should connect **South** and **West**.
+2. **Corner (Canonical 0°)**: Outer Corner should connect **South** and **West**.
 3. **T-Junction (Canonical 0°)**: The "flat" side should be on the **North**, with the "stem" pointing **South**.
 
 ## Success Criteria *(mandatory)*

@@ -65,7 +65,7 @@ scripts/
   map_editor/
     auto_tiler.gd            # Update bitmasks and orientation mapping
     tile_painter.gd          # Plane epsilon refinement
-    tile_set_manager.gd      # No changes anticipated
+    tile_set_manager.gd      # Update placeholder cube size and alignment
     tile_set_resource.gd     # No changes anticipated
 ```
 

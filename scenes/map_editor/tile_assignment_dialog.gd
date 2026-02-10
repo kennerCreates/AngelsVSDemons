@@ -14,6 +14,8 @@ var _name_edit: LineEdit
 var _mesh_list: VBoxContainer
 var _slot_grid: GridContainer
 var _warning_label: Label
+var _preview_rect: TextureRect
+var _thumbnail_cache: Dictionary = {} # String (mesh name) → Texture2D
 
 # Human-readable labels for the 15 canonical bitmask shapes.
 const SHAPE_LABELS: Dictionary = {
@@ -32,6 +34,25 @@ const SHAPE_LABELS: Dictionary = {
 	126: "Cross + NE & SW Corners",
 	254: "Cross + 3 Corners",
 	255: "Full",
+}
+
+# ASCII art diagrams for connectivity (Blender orientation: Up=+Y, Right=+X).
+const ASCII_DIAGRAMS: Dictionary = {
+	0: "· · ·\n· O ·\n· · ·",
+	64: "· · ·\n· O ·\n· ■ ·",
+	66: "· ■ ·\n· O ·\n· ■ ·",
+	72: "· · ·\n■ O ·\n· ■ ·",
+	104: "· · ·\n■ O ·\n■ ■ ·",
+	88: "· · ·\n■ O ■\n· ■ ·",
+	216: "· · ·\n■ O ■\n· ■ ■",
+	120: "· · ·\n■ O ■\n■ ■ ·",
+	248: "· · ·\n■ O ■\n■ ■ ■",
+	90: "· ■ ·\n■ O ■\n· ■ ·",
+	94: "· ■ ■\n■ O ■\n· ■ ·",
+	222: "· ■ ■\n■ O ■\n· ■ ■",
+	126: "· ■ ■\n■ O ■\n■ ■ ·",
+	254: "· ■ ■\n■ O ■\n■ ■ ■",
+	255: "■ ■ ■\n■ O ■\n■ ■ ■",
 }
 
 
@@ -66,6 +87,15 @@ func _ready() -> void:
 	var left_vbox: VBoxContainer = VBoxContainer.new()
 	left_vbox.custom_minimum_size = Vector2(250, 0)
 	hsplit.add_child(left_vbox)
+	
+	# Preview area (T006).
+	_preview_rect = TextureRect.new()
+	_preview_rect.custom_minimum_size = Vector2(250, 250)
+	_preview_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_preview_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_preview_rect.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	left_vbox.add_child(_preview_rect)
+
 	var mesh_header: Label = Label.new()
 	mesh_header.text = "Imported Meshes (click to select):"
 	left_vbox.add_child(mesh_header)
@@ -142,9 +172,29 @@ func _populate_slot_grid() -> void:
 
 	for canonical: int in AutoTiler.CANONICAL_BITMASKS:
 		var btn: Button = Button.new()
-		btn.custom_minimum_size = Vector2(180, 40)
+		btn.custom_minimum_size = Vector2(200, 100)
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		btn.pressed.connect(_on_slot_clicked.bind(canonical))
+
+		var vbox := VBoxContainer.new()
+		vbox.name = "VBox"
+		vbox.set_anchors_preset(Control.PRESET_FULL_RECT)
+		vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		vbox.alignment = BoxContainer.ALIGNMENT_CENTER
+		btn.add_child(vbox)
+
+		var diagram_label := Label.new()
+		diagram_label.name = "Diagram"
+		diagram_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		diagram_label.add_theme_font_override("font", ThemeDB.get_fallback_font()) # Monospace usually
+		diagram_label.add_theme_font_size_override("font_size", 12)
+		vbox.add_child(diagram_label)
+
+		var name_label := Label.new()
+		name_label.name = "SlotName"
+		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		name_label.autowrap_mode = TextServer.AUTOWRAP_WORD
+		vbox.add_child(name_label)
 
 		_update_slot_button_text(btn, canonical)
 		_slot_buttons[canonical] = btn
@@ -152,12 +202,17 @@ func _populate_slot_grid() -> void:
 
 
 func _update_slot_button_text(btn: Button, canonical: int) -> void:
+	var diagram_label: Label = btn.get_node("VBox/Diagram") as Label
+	var name_label: Label = btn.get_node("VBox/SlotName") as Label
+	
+	diagram_label.text = ASCII_DIAGRAMS.get(canonical, "")
+	
 	var label: String = SHAPE_LABELS.get(canonical, "Bitmask %d" % canonical)
 	if _tile_set.assignments.has(canonical):
-		btn.text = "%s\n→ %s" % [label, _tile_set.assignments[canonical]]
+		name_label.text = "%s\n→ %s" % [label, _tile_set.assignments[canonical]]
 		btn.modulate = Color.WHITE
 	else:
-		btn.text = "%s\n(unassigned)" % label
+		name_label.text = "%s\n(unassigned)" % label
 		btn.modulate = Color(1.0, 0.6, 0.6)  # Reddish tint for missing.
 
 
@@ -168,6 +223,26 @@ func _on_mesh_selected(mesh_name: String, btn: Button) -> void:
 		if other != btn:
 			other.button_pressed = false
 	btn.button_pressed = true
+	
+	# Update preview (T007, T008).
+	if _thumbnail_cache.has(mesh_name):
+		_preview_rect.texture = _thumbnail_cache[mesh_name]
+	else:
+		var mesh: ArrayMesh = null
+		for entry: Dictionary in _meshes:
+			if entry["name"] == mesh_name:
+				mesh = entry["mesh"] as ArrayMesh
+				break
+		
+		if mesh:
+			var tex := ThumbnailGenerator.generate_thumbnail(mesh)
+			if tex:
+				_thumbnail_cache[mesh_name] = tex
+				_preview_rect.texture = tex
+			else:
+				_preview_rect.texture = null # Fallback to empty
+		else:
+			_preview_rect.texture = null
 
 
 func _on_slot_clicked(canonical: int) -> void:

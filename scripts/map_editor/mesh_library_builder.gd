@@ -12,6 +12,8 @@ static func build_library(tile_sets: Array[TileSetResource]) -> MeshLibrary:
 	library.create_item(AutoTiler.ERROR_ITEM_ID)
 	library.set_item_mesh(AutoTiler.ERROR_ITEM_ID, create_error_placeholder())
 	library.set_item_name(AutoTiler.ERROR_ITEM_ID, "error_placeholder")
+	# Offset by half height (12.8 / 2 = 6.4) to align bottom with Y=0.
+	library.set_item_mesh_transform(AutoTiler.ERROR_ITEM_ID, Transform3D(Basis(), Vector3(0, 6.4, 0)))
 
 	for tile_set: TileSetResource in tile_sets:
 		add_tile_set_meshes(library, tile_set)
@@ -40,3 +42,8 @@ static func add_tile_set_meshes(library: MeshLibrary, tile_set: TileSetResource)
 				library.create_item(item_id)
 				library.set_item_mesh(item_id, tile_set.meshes[mesh_name])
 				library.set_item_name(item_id, "%s/%s" % [tile_set.tile_set_name, mesh_name])
+				
+				# If it's the basic cube, offset by half height (16 / 2 = 8).
+				# Other meshes (from Blender) are assumed to have origin at bottom-center.
+				if tile_set.tile_set_name == TileSetManager.BASIC_CUBE_NAME:
+					library.set_item_mesh_transform(item_id, Transform3D(Basis(), Vector3(0, 8, 0)))
